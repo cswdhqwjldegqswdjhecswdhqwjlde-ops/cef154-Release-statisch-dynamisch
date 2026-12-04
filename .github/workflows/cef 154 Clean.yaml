@@ -184,6 +184,9 @@ jobs:
           $env:GYP_MSVS_VERSION = "2026"
           $env:GYP_MSVS_OVERRIDE_PATH = $env:GYP_MSVS_OVERRIDE_PATH
           $env:GN_DEFINES = "proprietary_codecs=true ffmpeg_branding=Chrome use_cef_sandbox=true symbol_level=1"
+          # FIX: --jobs wird von automate-git.py nicht unterstützt.
+          # Die Parallelität wird über NINJA_JOBS gesteuert.
+          $env:NINJA_JOBS = "4"
 
           $sdkVersion = $env:WindowsSDKVersion.TrimEnd('\')
           $sdkRoot    = "${env:ProgramFiles(x86)}\Windows Kits\10"
@@ -260,8 +263,7 @@ jobs:
             --no-debug-build `
             --no-chromium-history `
             --force-build `
-            --build-target="cefclient" `
-            --jobs=4
+            --build-target="cefclient"
 
       - name: Package
         shell: pwsh
