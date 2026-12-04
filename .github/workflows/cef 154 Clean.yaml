@@ -26,8 +26,9 @@ jobs:
         run: |
           Write-Host "Speicherplatz vor Bereinigung:"
           Get-PSDrive -PSProvider FileSystem
-          # WICHTIG: C:\Program Files\PowerShell NICHT löschen – wird für
-          # actions/setup-python (Expand-Archive) und andere Aktionen benötigt.
+          # WICHTIG:
+          # - C:\Program Files\PowerShell NICHT löschen (Expand-Archive für setup-python)
+          # - C:\Program Files\Git NICHT löschen (git wird im Setup-Schritt benötigt)
           $pathsToRemove = @(
             "C:\ProgramData\chocolatey",
             "C:\Program Files\dotnet",
@@ -48,7 +49,6 @@ jobs:
             "C:\Program Files (x86)\Azure",
             "C:\ProgramData\Package Cache",
             "C:\ProgramData\Microsoft",
-            "C:\Program Files\Git",
             "C:\Program Files\nodejs",
             "C:\Program Files\Java",
             "$env:USERPROFILE\AppData\Local\Microsoft\Edge",
